@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>How to Build a Staff Portal for Your Business (Without the Headaches) — Sola AI Consulting</title>
+<meta name="description" content="Learn how to build a staff portal for your business — from planning to launch. Practical steps for small businesses and home health agencies." />
+<meta property="og:title" content="How to Build a Staff Portal for Your Business (Without the Headaches)" />
+<meta property="og:description" content="Learn how to build a staff portal for your business — from planning to launch. Practical steps for small businesses and home health agencies." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://solasupport.com/blog/posts/how-to-build-a-staff-portal-for-your-business-without-the-headaches.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://solasupport.com/blog/posts/how-to-build-a-staff-portal-for-your-business-without-the-headaches.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --accent: #4A5A7A;
+    --accent-ink: #2E3A52;
+    --accent-wash: #EEF0F5;
+    --paper: #FAF8F4;
+    --paper-2: #F3EFE7;
+    --line: #E4DFD5;
+    --line-2: #D4CEC0;
+    --muted: #8C8576;
+    --ink-3: #6B6557;
+    --ink-2: #3A362E;
+    --ink: #1C1A16;
+    --radius: 14px;
+    --container: 1200px;
+    --serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    font-size: 17px;
+    line-height: 1.55;
+    letter-spacing: -0.003em;
+  }
+
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 32px; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex; align-items: center; gap: 48px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink); font-weight: 500;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    background-image: url('/sola-logo-mark.png');
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+  }
+  .brand-name {
+    font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+    text-transform: uppercase; font-family: var(--sans);
+  }
+  .brand-name .sub {
+    display: block; font-size: 9.5px; letter-spacing: 0.22em;
+    color: var(--muted); font-weight: 500; margin-top: 1px;
+  }
+  .nav-links { display: flex; gap: 28px; margin-left: auto; font-size: 14.5px; }
+  .nav-links a { color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 999px; font-size: 14.5px;
+    font-weight: 500; border: 1px solid transparent; text-decoration: none;
+    transition: all .2s ease; white-space: nowrap; cursor: pointer;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent-ink); transform: translateY(-1px); }
+  .btn-arrow { transition: transform .2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* Article */
+  .article-header {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--line);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .article-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 24px;
+  }
+  .article-eyebrow a { color: var(--accent); text-decoration: none; }
+  .article-eyebrow a:hover { text-decoration: underline; }
+  .article-eyebrow span { color: var(--line-2); }
+  .article-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+  }
+  .article-title em { font-style: italic; color: var(--accent); }
+  .article-meta {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    display: flex; gap: 20px;
+  }
+
+  .article-body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 0;
+  }
+  .article-body h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    margin: 56px 0 20px;
+    color: var(--ink);
+  }
+  .article-body h2:first-child { margin-top: 0; }
+  .article-body h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2vw, 28px);
+    letter-spacing: -0.012em;
+    margin: 40px 0 16px;
+    color: var(--ink);
+  }
+  .article-body p {
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+  }
+  .article-body ul, .article-body ol {
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+    padding-left: 0;
+    list-style: none;
+  }
+  .article-body ul li, .article-body ol li {
+    padding: 6px 0 6px 24px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .article-body ul li:last-child, .article-body ol li:last-child { border-bottom: 0; }
+  .article-body ul li::before {
+    content: "→";
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+  .article-body ol { counter-reset: ol; }
+  .article-body ol li::before {
+    content: counter(ol);
+    counter-increment: ol;
+    position: absolute; left: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    top: 8px;
+  }
+  .article-body blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 32px 0;
+    padding: 16px 24px;
+    background: var(--paper-2);
+    border-radius: 0 8px 8px 0;
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .article-body strong { color: var(--ink); font-weight: 600; }
+  .article-body a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .article-body a:hover { color: var(--accent); }
+  .callout {
+    background: var(--accent-wash);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .callout .callout-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .callout p { color: var(--ink-2); margin: 0; font-size: 16px; }
+
+  /* CTA */
+  .article-cta {
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 56px 64px;
+    margin: 64px auto;
+    max-width: 760px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .article-cta h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(24px, 2.5vw, 36px);
+    letter-spacing: -0.015em;
+    color: var(--paper);
+    margin: 0 0 8px;
+  }
+  .article-cta p { color: color-mix(in srgb, var(--paper) 65%, transparent); margin: 0; font-size: 15px; }
+  .article-cta .btn-primary { background: var(--paper); color: var(--ink); flex-shrink: 0; }
+  .article-cta .btn-primary:hover { background: #fff; }
+
+  /* Back link */
+  .back-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    margin: 40px 0 0;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* Footer */
+  footer {
+    padding: 64px 0 40px;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .foot-bar {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11.5px;
+    color: var(--muted); letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .article-header, .article-body { padding-left: 0; padding-right: 0; }
+    .article-cta { flex-direction: column; padding: 40px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand" aria-label="Sola AI Consulting">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Sola AI<span class="sub">Consulting</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">Services</a>
+      <a href="/#how">How it works</a>
+      <a href="/#case">Case study</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <a href="/#contact" class="btn btn-primary">Book a call <span class="btn-arrow">→</span></a>
+  </div>
+</nav>
+
+<div class="container">
+  <a href="/blog/" class="back-link">← All posts</a>
+</div>
+
+<div class="container">
+  <header class="article-header">
+    <div class="article-eyebrow">
+      <a href="/blog/">Blog</a>
+      <span>·</span>
+      <span>Guide</span>
+      <span>·</span>
+      <span>6 min read</span>
+    </div>
+    <h1 class="article-title">How to Build a Staff Portal for Your Business (Without the Headaches)</h1>
+    <div class="article-meta">
+      <span>DEC 16, 2026</span>
+      <span>·</span>
+      <span>Sola AI Consulting</span>
+    </div>
+  </header>
+
+  <article class="article-body">
+    <article>
+
+<p>Most small business owners reach a breaking point. It usually sounds like this: "Where did we put that onboarding form?" or "Did anyone tell the new hire about the PTO policy?" or — the classic — "Why does everyone keep texting me the same question?"</p>
+
+<p>That breaking point is exactly when you need a staff portal. Not a shared Google Drive with 400 unsorted files. A real, structured internal hub where your team can find what they need, complete what they're assigned, and stop pinging you for things that should already be documented.</p>
+
+<p>This guide walks you through how to build a staff portal for your business — from figuring out what you actually need, to choosing the right platform, to making sure your team actually uses it after launch.</p>
+
+<h2>Start With What's Breaking, Not What's Trendy</h2>
+
+<p>Before you open SharePoint or start pricing out software, you need to do one thing: write down the five questions your staff ask most often. Not what you <em>think</em> they ask — what they actually ask, repeatedly, every week.</p>
+
+<p>For a home health agency, that list usually looks like this:</p>
+
+<ul>
+  <li>How do I request time off?</li>
+  <li>Where's the client intake form?</li>
+  <li>Who do I call if a patient cancels?</li>
+  <li>When do I get paid?</li>
+  <li>What's the dress code policy?</li>
+</ul>
+
+<p>For a small retail or service business, it might be shift swap procedures, incident report forms, or vendor contact lists.</p>
+
+<p>Your staff portal should answer those five questions immediately — without any navigation, searching, or guessing. Everything else is secondary. Build around the friction first. Fancy dashboards can come later.</p>
+
+<blockquote>
+  <p>"The best intranet I've ever helped build wasn't the most beautiful one. It was the one where the night-shift nurse could find the on-call supervisor's number in under ten seconds at 2am."</p>
+</blockquote>
+
+<h2>Choose the Right Platform for Your Size and Budget</h2>
+
+<p>You don't need to build something from scratch. For most small businesses, the right answer already lives inside tools you're probably paying for.</p>
+
+<h3>Microsoft SharePoint (Best for Teams Already on Microsoft 365)</h3>
+
+<p>If your business uses Outlook, Teams, or any Microsoft 365 subscription, you already have SharePoint. This is the most common platform we use at <a href="https://solasupport.com">Sola AI Consulting</a> when building staff portals for home health agencies and professional services firms.</p>
+
+<p>SharePoint lets you build a branded intranet with department pages, document libraries, news posts, and permission controls — so your billing staff doesn't accidentally stumble into HR documents. It integrates natively with Teams, which means staff can access the portal without leaving the app they're already in all day.</p>
+
+<p>The downside: out of the box, SharePoint looks generic. You'll want someone to configure the structure, set up navigation, and make it feel like <em>your</em> business — not a Microsoft demo template.</p>
+
+<h3>Simple Web-Based Portals (Best for Very Small Teams)</h3>
+
+<p>If you have fewer than 15 employees and don't have Microsoft 365, a lightweight option like a password-protected WordPress site or a tool like Notion can work. These are faster to stand up and easier to maintain without IT support.</p>
+
+<p>The trade-off is security and scalability. As you grow, you'll likely outgrow these tools — especially if you need role-based permissions, compliance document tracking, or integration with HR software.</p>
+
+<h3>Custom AI-Enhanced Portals (Best for Growth-Focused Businesses)</h3>
+
+<p>This is where things get genuinely powerful. We've built portals that include an AI assistant trained on the company's own policies and procedures. Staff type a question — "What's our mileage reimbursement rate?" — and get an instant, accurate answer pulled directly from internal documents. No searching. No waiting for a manager to respond.</p>
+
+<p>This isn't science fiction. It's something we're deploying right now for home health agencies that have high staff turnover and can't afford a full-time HR coordinator answering repetitive questions all day.</p>
+
+<div class="callout">
+  <div class="callout-label">Key takeaway</div>
+  <p>Don't overbuild on day one. Launch with the five most-needed resources, get staff using the portal, then expand. A portal no one visits because it's too complicated is worse than no portal at all.</p>
+</div>
+
+<h2>What to Actually Put Inside Your Staff Portal</h2>
+
+<p>The structure matters as much as the platform. Here's what a well-built staff portal typically includes — not everything at once, but built in layers over time.</p>
+
+<h3>Layer 1: The Essentials (Launch These First)</h3>
+
+<ul>
+  <li>Company policies and employee handbook</li>
+  <li>Time-off request process and payroll schedule</li>
+  <li>Key contacts and org chart</li>
+  <li>Emergency procedures</li>
+  <li>Onboarding checklist for new hires</li>
+</ul>
+
+<h3>Layer 2: Operational Resources (Add Within 30 Days)</h3>
+
+<ul>
+  <li>Role-specific forms and templates</li>
+  <li>Training materials and videos</li>
+  <li>Department-specific SOPs (standard operating procedures)</li>
+  <li>Links to external tools your team uses daily</li>
+</ul>
+
+<h3>Layer 3: Engagement and Communication (Ongoing)</h3>
+
+<ul>
+  <li>Company news and announcements</li>
+  <li>Recognition posts or shoutouts</li>
+  <li>Staff meeting notes and recordings</li>
+  <li>Feedback forms or pulse surveys</li>
+</ul>
+
+<p>Most businesses we work with try to build all three layers at once and launch something that's 60% finished and 100% confusing. The smarter path: launch small, train your team, listen to what's missing, and build from there.</p>
+
+<h2>Getting Your Team to Actually Use It</h2>
+
+<p>This is the part nobody talks about enough. You can build a beautiful staff portal and have zero adoption within a month if you skip this step.</p>
+
+<p>The biggest driver of portal adoption isn't design or features — it's making the portal the <em>only</em> place to get certain things. If your team can still text you for the holiday schedule, they will. The day you say "it's in the portal" and stop answering that question by text is the day the portal becomes real.</p>
+
+<p>A few tactics that actually work:</p>
+
+<ol>
+  <li><strong>Walk through it at a staff meeting.</strong> Spend 10 minutes showing the team where things live. Make it feel useful, not like a mandate.</li>
+  <li><strong>Add one new piece of content every week for the first month.</strong> This signals that the portal is active and worth checking.</li>
+  <li><strong>Ask one early adopter to be your "portal champion."</strong> Someone who answers coworker questions by walking them to the portal, not just answering for them.</li>
+  <li><strong>Remove the friction.</strong> If staff need to remember a separate login, usage drops immediately. Single sign-on with your existing email is worth every minute it takes to set up.</li>
+</ol>
+
+<p>We've seen portals go from 10% adoption to 80% adoption in six weeks — not because anything changed technically, but because the manager stopped being an alternative to using it.</p>
+
+<p>Building a staff portal for your business doesn't require a big budget, a development team, or months of planning. It requires clarity about what's broken, a platform that fits your size, and a rollout strategy that prioritizes actual use over aesthetics. If you're ready to stop being a human search engine for your own staff — and start running a business that scales — this is worth getting right the first time.</p>
+
+</article>
+  </article>
+</div>
+
+<div class="article-cta">
+  <div>
+    <h3>Ready to put this into practice?</h3>
+    <p>We build portals, intranets, and automations for small teams — usually in 4–8 weeks.</p>
+  </div>
+  <a href="https://solasupport.com/#contact" class="btn btn-primary">Book a discovery call <span class="btn-arrow">→</span></a>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="foot-bar">
+      <span>© 2026 SOLA AI CONSULTING, LLC · BALTIMORE, MD</span>
+      <a href="/" style="color: var(--muted); text-decoration: none; letter-spacing: 0.04em; font-size: 11.5px;">← Back to solasupport.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
