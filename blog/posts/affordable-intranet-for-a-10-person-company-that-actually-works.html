@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Affordable Intranet for a 10-Person Company That Actually Works — Sola AI Consulting</title>
+<meta name="description" content="Need an affordable intranet for a 10-person company? Learn what to build, what to skip, and how small teams get real ROI without enterprise pricing." />
+<meta property="og:title" content="Affordable Intranet for a 10-Person Company That Actually Works" />
+<meta property="og:description" content="Need an affordable intranet for a 10-person company? Learn what to build, what to skip, and how small teams get real ROI without enterprise pricing." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://solasupport.com/blog/posts/affordable-intranet-for-a-10-person-company-that-actually-works.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://solasupport.com/blog/posts/affordable-intranet-for-a-10-person-company-that-actually-works.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --accent: #4A5A7A;
+    --accent-ink: #2E3A52;
+    --accent-wash: #EEF0F5;
+    --paper: #FAF8F4;
+    --paper-2: #F3EFE7;
+    --line: #E4DFD5;
+    --line-2: #D4CEC0;
+    --muted: #8C8576;
+    --ink-3: #6B6557;
+    --ink-2: #3A362E;
+    --ink: #1C1A16;
+    --radius: 14px;
+    --container: 1200px;
+    --serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    font-size: 17px;
+    line-height: 1.55;
+    letter-spacing: -0.003em;
+  }
+
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 32px; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex; align-items: center; gap: 48px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink); font-weight: 500;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    background-image: url('/sola-logo-mark.png');
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+  }
+  .brand-name {
+    font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+    text-transform: uppercase; font-family: var(--sans);
+  }
+  .brand-name .sub {
+    display: block; font-size: 9.5px; letter-spacing: 0.22em;
+    color: var(--muted); font-weight: 500; margin-top: 1px;
+  }
+  .nav-links { display: flex; gap: 28px; margin-left: auto; font-size: 14.5px; }
+  .nav-links a { color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 999px; font-size: 14.5px;
+    font-weight: 500; border: 1px solid transparent; text-decoration: none;
+    transition: all .2s ease; white-space: nowrap; cursor: pointer;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent-ink); transform: translateY(-1px); }
+  .btn-arrow { transition: transform .2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* Article */
+  .article-header {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--line);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .article-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 24px;
+  }
+  .article-eyebrow a { color: var(--accent); text-decoration: none; }
+  .article-eyebrow a:hover { text-decoration: underline; }
+  .article-eyebrow span { color: var(--line-2); }
+  .article-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+  }
+  .article-title em { font-style: italic; color: var(--accent); }
+  .article-meta {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    display: flex; gap: 20px;
+  }
+
+  .article-body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 0;
+  }
+  .article-body h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    margin: 56px 0 20px;
+    color: var(--ink);
+  }
+  .article-body h2:first-child { margin-top: 0; }
+  .article-body h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2vw, 28px);
+    letter-spacing: -0.012em;
+    margin: 40px 0 16px;
+    color: var(--ink);
+  }
+  .article-body p {
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+  }
+  .article-body ul, .article-body ol {
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+    padding-left: 0;
+    list-style: none;
+  }
+  .article-body ul li, .article-body ol li {
+    padding: 6px 0 6px 24px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .article-body ul li:last-child, .article-body ol li:last-child { border-bottom: 0; }
+  .article-body ul li::before {
+    content: "→";
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+  .article-body ol { counter-reset: ol; }
+  .article-body ol li::before {
+    content: counter(ol);
+    counter-increment: ol;
+    position: absolute; left: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    top: 8px;
+  }
+  .article-body blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 32px 0;
+    padding: 16px 24px;
+    background: var(--paper-2);
+    border-radius: 0 8px 8px 0;
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .article-body strong { color: var(--ink); font-weight: 600; }
+  .article-body a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .article-body a:hover { color: var(--accent); }
+  .callout {
+    background: var(--accent-wash);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .callout .callout-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .callout p { color: var(--ink-2); margin: 0; font-size: 16px; }
+
+  /* CTA */
+  .article-cta {
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 56px 64px;
+    margin: 64px auto;
+    max-width: 760px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .article-cta h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(24px, 2.5vw, 36px);
+    letter-spacing: -0.015em;
+    color: var(--paper);
+    margin: 0 0 8px;
+  }
+  .article-cta p { color: color-mix(in srgb, var(--paper) 65%, transparent); margin: 0; font-size: 15px; }
+  .article-cta .btn-primary { background: var(--paper); color: var(--ink); flex-shrink: 0; }
+  .article-cta .btn-primary:hover { background: #fff; }
+
+  /* Back link */
+  .back-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    margin: 40px 0 0;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* Footer */
+  footer {
+    padding: 64px 0 40px;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .foot-bar {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11.5px;
+    color: var(--muted); letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .article-header, .article-body { padding-left: 0; padding-right: 0; }
+    .article-cta { flex-direction: column; padding: 40px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand" aria-label="Sola AI Consulting">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Sola AI<span class="sub">Consulting</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/#services">Services</a>
+      <a href="/#how">How it works</a>
+      <a href="/#case">Case study</a>
+      <a href="/blog/" class="active">Blog</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <a href="/#contact" class="btn btn-primary">Book a call <span class="btn-arrow">→</span></a>
+  </div>
+</nav>
+
+<div class="container">
+  <a href="/blog/" class="back-link">← All posts</a>
+</div>
+
+<div class="container">
+  <header class="article-header">
+    <div class="article-eyebrow">
+      <a href="/blog/">Blog</a>
+      <span>·</span>
+      <span>Guide</span>
+      <span>·</span>
+      <span>6 min read</span>
+    </div>
+    <h1 class="article-title">Affordable Intranet for a 10-Person Company That Actually Works</h1>
+    <div class="article-meta">
+      <span>DEC 30, 2026</span>
+      <span>·</span>
+      <span>Sola AI Consulting</span>
+    </div>
+  </header>
+
+  <article class="article-body">
+    <h2>Why Small Teams Struggle Most With Internal Communication</h2>
+
+<p>Ten people sounds manageable. And it is — until half your team is remote, someone is onboarding, and your most important process document lives in a folder no one can find. At that size, you don't have an IT department to fix it. You just have a group chat that's become a disaster and a shared drive that's become a junk drawer.</p>
+
+<p>This is exactly when operators start Googling "affordable intranet for 10 person company." They don't need a 500-seat enterprise platform. They need something that works Monday morning, doesn't require a certification to administer, and costs less than a few hundred dollars a month.</p>
+
+<p>The good news: that solution exists. The bad news: most of the platforms marketed to you aren't actually built for how a 10-person operation runs.</p>
+
+<blockquote>
+  <p>"At 10 people, you're too big to run everything on memory and text messages, but too small to justify anything that takes three months to implement. You need the smallest thing that solves the real problem."</p>
+</blockquote>
+
+<p>Here's what I've learned from actually building these systems for small businesses and home health agencies: the goal isn't to replicate a corporate intranet. It's to build a single trusted place where your team can find what they need and know what's happening.</p>
+
+<h2>What an Intranet for a Small Business Actually Needs to Do</h2>
+
+<p>Before you spend a dollar, get clear on what you're solving for. I've seen 10-person companies pay for Confluence and use it like a neglected wiki. I've seen others build a SharePoint site in a weekend that their team uses every single day. The difference isn't the software — it's the fit.</p>
+
+<h3>The core functions that matter at this size</h3>
+
+<ul>
+  <li><strong>Document and policy storage</strong> — One place for SOPs, HR forms, onboarding materials, and compliance documents. Version-controlled. Accessible from a phone.</li>
+  <li><strong>Staff announcements</strong> — A simple news feed or bulletin board. Not a Slack thread that gets buried. Something people check intentionally.</li>
+  <li><strong>Quick links and tools</strong> — Links to your scheduling system, payroll, timekeeping, and anything else the team touches daily. This alone saves hours of "where do I go for X" questions.</li>
+  <li><strong>Basic directory</strong> — Names, roles, contact info. Sounds obvious. Most 10-person companies still don't have this in one place.</li>
+</ul>
+
+<p>Notice what's not on that list: live chat, project management, ticketing systems, learning modules. Those are real tools — but they're separate tools. A lightweight intranet is not trying to be everything. It's trying to be the front door.</p>
+
+<h3>What you can skip</h3>
+
+<p>Avoid any platform that charges per-seat for features you won't use in year one. Avoid anything that requires a dedicated administrator to maintain. And avoid tools that your least tech-savvy team member will refuse to open. If it's not intuitive enough for the person who prints directions to everywhere, it won't stick.</p>
+
+<div class="callout">
+  <div class="callout-label">Key takeaway</div>
+  <p>An intranet only works if people actually use it. For a 10-person team, adoption matters more than features. Start with three things your team genuinely needs, build those well, and add from there.</p>
+</div>
+
+<h2>The Most Affordable Approaches — and What They Actually Cost</h2>
+
+<p>Let's talk money. Because "affordable" means different things, and I want to give you real numbers.</p>
+
+<h3>Microsoft SharePoint (via Microsoft 365)</h3>
+
+<p>If your company already uses Microsoft 365 for email and Office, you likely already have SharePoint included. A Microsoft 365 Business Basic plan runs about $6 per user per month. For 10 people, that's $60/month — and SharePoint is baked in at no extra cost.</p>
+
+<p>What you get is a customizable intranet with document libraries, page builders, news posts, and permissions management. It's not the most beautiful out of the box, but it's deeply functional. I've built SharePoint intranets for home health agencies with 8 staff members that now handle onboarding, policy updates, and EVV documentation links — all from one internal homepage.</p>
+
+<p>The catch: SharePoint has a learning curve on the build side. If you set it up yourself, expect a weekend of work and a few YouTube tutorials. If you hire someone to build it properly, you're looking at a one-time project cost and then low ongoing maintenance.</p>
+
+<h3>Google Sites (via Google Workspace)</h3>
+
+<p>If your team runs on Google, Google Sites is essentially free with any Workspace plan. It's simpler than SharePoint — think clean pages, embedded Drive folders, and basic navigation. You can build a functional internal site in a few hours.</p>
+
+<p>The limitation is depth. It doesn't have the document management sophistication of SharePoint, and permissions can get clunky. But for a true starter intranet? It works, and the price is hard to argue with.</p>
+
+<h3>Dedicated small business intranet platforms</h3>
+
+<p>Tools like Notion, Tettra, or Guru position themselves as team knowledge bases. They're more polished than SharePoint's default look and easier for non-technical admins to manage. Pricing typically starts around $8–$15 per user per month.</p>
+
+<p>For a 10-person team, you're looking at $80–$150/month. That's not unreasonable, but it's worth asking: are you paying for simplicity, or are you paying to avoid learning SharePoint? Sometimes the answer is yes, and that's fine. Time is money for small operators.</p>
+
+<h2>How to Get Your Team to Actually Use It</h2>
+
+<p>This is where most small business intranet projects die quietly. The site gets built, there's a team announcement, and two weeks later it's back to the group chat.</p>
+
+<p>The fix isn't more features. It's intentional habits.</p>
+
+<h3>Make it the answer to real questions</h3>
+
+<p>When someone asks where the PTO request form is, don't answer directly — say "it's on the intranet, home page, under HR." Do that consistently for 30 days and you've built a habit. The intranet becomes the reference point instead of a person.</p>
+
+<h3>Keep it current</h3>
+
+<p>An intranet with outdated information is worse than no intranet. People stop trusting it fast. Assign one person — an office manager, an operations lead, whoever touches processes most — to own updates. It shouldn't take more than 30 minutes a month if the structure is right.</p>
+
+<h3>Make the homepage do real work</h3>
+
+<p>The homepage should have your most-used links front and center. Not a welcome message. Not a logo. The stuff people click every day: scheduling system, payroll, the form they need most. When the homepage is useful, people come back.</p>
+
+<p>At <a href="https://solasupport.com">Sola AI Consulting</a>, we design every intranet homepage around what the average team member needs in the first 60 seconds of their workday. That discipline alone determines whether a portal gets used or ignored.</p>
+
+<h2>Building Something That Grows With You</h2>
+
+<p>A 10-person company doesn't stay 10 people forever. The intranet you build today should be structured so that adding a new department page, a new policy section, or a new tool link takes minutes — not a rebuild. That means choosing a platform with flexible navigation, using folders and page hierarchies from day one, and not letting it get cluttered with outdated content.</p>
+
+<p>Think of it like a physical office. You set it up thoughtfully at the start, you clean it up occasionally, and you reorganize when the team grows. It doesn't have to be perfect. It just has to be maintained.</p>
+
+<p>The operators who get the most out of an affordable intranet aren't the ones who spent the most money. They're the ones who scoped it correctly, launched it fast, and kept it honest. If you're ready to stop duct-taping your team's internal communication together and build something that actually holds, that conversation is worth having.</p>
+  </article>
+</div>
+
+<div class="article-cta">
+  <div>
+    <h3>Ready to put this into practice?</h3>
+    <p>We build portals, intranets, and automations for small teams — usually in 4–8 weeks.</p>
+  </div>
+  <a href="https://solasupport.com/#contact" class="btn btn-primary">Book a discovery call <span class="btn-arrow">→</span></a>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="foot-bar">
+      <span>© 2026 SOLA AI CONSULTING, LLC · BALTIMORE, MD</span>
+      <a href="/" style="color: var(--muted); text-decoration: none; letter-spacing: 0.04em; font-size: 11.5px;">← Back to solasupport.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
